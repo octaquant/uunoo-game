@@ -6,9 +6,16 @@
   "scripts": {
     "dev": "vite --port 5173 --host",
     "build": "tsc -p tsconfig.json && vite build",
-    "preview": "vite preview --port 4173"
+    "preview": "vite preview --port 4173",
+    "mobile:sync": "npm run build && npx cap sync",
+    "android:open": "npx cap open android",
+    "ios:open": "npx cap open ios"
   },
   "dependencies": {
+    "@capacitor-community/admob": "^9.1.2",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
     "@uunoo/assets": "*",
     "@uunoo/game-engine": "*",
     "@uunoo/networking": "*",
@@ -21,6 +28,7 @@
     "zustand": "^5.0.2"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^18.3.14",
     "@types/react-dom": "^18.3.5",
