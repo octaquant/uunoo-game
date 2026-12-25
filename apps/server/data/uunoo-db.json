@@ -1,0 +1,282 @@
+{
+  "accounts": {
+    "seed_legend_1": {
+      "profile": {
+        "id": "seed_legend_1",
+        "username": "AetherValkyrie",
+        "avatarId": "prism-wolf",
+        "isGuest": false,
+        "isBot": false,
+        "rank": "UUNOO Legend",
+        "mmr": 3140,
+        "xp": 25760,
+        "level": 52,
+        "wins": 184,
+        "losses": 62,
+        "winStreak": 3,
+        "cosmetics": {
+          "cardSkin": "liquid-prism",
+          "tableTheme": "midnight-nebula",
+          "avatarFrame": "aurora-ring"
+        },
+        "friends": [],
+        "blockedIds": [],
+        "achievements": [
+          "first_win",
+          "uunoo_master"
+        ]
+      },
+      "updatedAt": 1798191881525
+    },
+    "seed_gm_2": {
+      "profile": {
+        "id": "seed_gm_2",
+        "username": "KuroPrism",
+        "avatarId": "prism-wolf",
+        "isGuest": false,
+        "isBot": false,
+        "rank": "Grandmaster",
+        "mmr": 2780,
+        "xp": 19880,
+        "level": 40,
+        "wins": 142,
+        "losses": 71,
+        "winStreak": 3,
+        "cosmetics": {
+          "cardSkin": "liquid-prism",
+          "tableTheme": "midnight-nebula",
+          "avatarFrame": "aurora-ring"
+        },
+        "friends": [],
+        "blockedIds": [],
+        "achievements": [
+          "first_win",
+          "uunoo_master"
+        ]
+      },
+      "updatedAt": 1798191881526
+    },
+    "seed_master_3": {
+      "profile": {
+        "id": "seed_master_3",
+        "username": "NeonSolstice",
+        "avatarId": "prism-wolf",
+        "isGuest": false,
+        "isBot": false,
+        "rank": "Master",
+        "mmr": 2340,
+        "xp": 13720,
+        "level": 28,
+        "wins": 98,
+        "losses": 59,
+        "winStreak": 3,
+        "cosmetics": {
+          "cardSkin": "liquid-prism",
+          "tableTheme": "midnight-nebula",
+          "avatarFrame": "aurora-ring"
+        },
+        "friends": [],
+        "blockedIds": [],
+        "achievements": [
+          "first_win",
+          "uunoo_master"
+        ]
+      },
+      "updatedAt": 1798191881526
+    },
+    "seed_diamond_4": {
+      "profile": {
+        "id": "seed_diamond_4",
+        "username": "ZephyrDeck",
+        "avatarId": "prism-wolf",
+        "isGuest": false,
+        "isBot": false,
+        "rank": "Diamond",
+        "mmr": 1960,
+        "xp": 10360,
+        "level": 21,
+        "wins": 74,
+        "losses": 51,
+        "winStreak": 3,
+        "cosmetics": {
+          "cardSkin": "liquid-prism",
+          "tableTheme": "midnight-nebula",
+          "avatarFrame": "aurora-ring"
+        },
+        "friends": [],
+        "blockedIds": [],
+        "achievements": [
+          "first_win",
+          "uunoo_master"
+        ]
+      },
+      "updatedAt": 1798191881526
+    },
+    "seed_plat_5": {
+      "profile": {
+        "id": "seed_plat_5",
+        "username": "VortexPulse",
+        "avatarId": "prism-wolf",
+        "isGuest": false,
+        "isBot": false,
+        "rank": "Platinum",
+        "mmr": 1620,
+        "xp": 7280,
+        "level": 15,
+        "wins": 52,
+        "losses": 43,
+        "winStreak": 3,
+        "cosmetics": {
+          "cardSkin": "liquid-prism",
+          "tableTheme": "midnight-nebula",
+          "avatarFrame": "aurora-ring"
+        },
+        "friends": [],
+        "blockedIds": [],
+        "achievements": [
+          "first_win",
+          "uunoo_master"
+        ]
+      },
+      "updatedAt": 1798191881526
+    },
+    "gst_183454f76aae42": {
+      "profile": {
+        "id": "gst_183454f76aae42",
+        "username": "Guest_4436",
+        "avatarId": "neon-fox",
+        "isGuest": true,
+        "isBot": false,
+        "rank": "Bronze",
+        "mmr": 1000,
+        "xp": 0,
+        "level": 1,
+        "wins": 0,
+        "losses": 0,
+        "winStreak": 0,
+        "cosmetics": {
+          "cardSkin": "liquid-prism",
+          "tableTheme": "midnight-nebula",
+          "avatarFrame": "default"
+        },
+        "friends": [],
+        "blockedIds": [],
+        "achievements": []
+      },
+      "updatedAt": 1798191899463
+    },
+    "gst_07cad81f91f84b": {
+      "profile": {
+        "id": "gst_07cad81f91f84b",
+        "username": "Guest_8399",
+        "avatarId": "neon-fox",
+        "isGuest": true,
+        "isBot": false,
+        "rank": "Bronze",
+        "mmr": 1016,
+        "xp": 620,
+        "level": 2,
+        "wins": 2,
+        "losses": 4,
+        "winStreak": 2,
+        "cosmetics": {
+          "cardSkin": "liquid-prism",
+          "tableTheme": "midnight-nebula",
+          "avatarFrame": "default"
+        },
+        "friends": [],
+        "blockedIds": [],
+        "achievements": [
+          "first_win"
+        ]
+      },
+      "updatedAt": 1798197266308
+    }
+  },
+  "matchHistory": [
+    {
+      "matchId": "room_8cda6e5e-d54",
+      "mode": "instant",
+      "winnerId": "bot_53afdcf5",
+      "winnerName": "ORION [AI]",
+      "playerIds": [
+        "gst_07cad81f91f84b",
+        "bot_106fa099",
+        "bot_2574fed8",
+        "bot_53afdcf5"
+      ],
+      "rounds": 1,
+      "finishedAt": 1798192156589
+    },
+    {
+      "matchId": "room_e47950f6-607",
+      "mode": "chaos",
+      "winnerId": "bot_9ac572bf",
+      "winnerName": "KAI [AI]",
+      "playerIds": [
+        "gst_07cad81f91f84b",
+        "bot_9ac572bf",
+        "bot_35c3a9d7",
+        "bot_4431c9f5"
+      ],
+      "rounds": 1,
+      "finishedAt": 1798192462290
+    },
+    {
+      "matchId": "room_28f1705c-93b",
+      "mode": "instant",
+      "winnerId": "bot_a31d64f9",
+      "winnerName": "KAI [AI]",
+      "playerIds": [
+        "gst_07cad81f91f84b",
+        "bot_a31d64f9",
+        "bot_e3524c9d",
+        "bot_5d7c0db0"
+      ],
+      "rounds": 1,
+      "finishedAt": 1798192832055
+    },
+    {
+      "matchId": "room_b8fde45d-908",
+      "mode": "instant",
+      "winnerId": "bot_72bc9bd4",
+      "winnerName": "KAI [AI]",
+      "playerIds": [
+        "gst_07cad81f91f84b",
+        "bot_72bc9bd4",
+        "bot_7f1aa673",
+        "bot_fd0bb1e1"
+      ],
+      "rounds": 1,
+      "finishedAt": 1798193511183
+    },
+    {
+      "matchId": "room_aac4cfad-015",
+      "mode": "squad_2v2",
+      "winnerId": "bot_34b94e5a",
+      "winnerName": "LYRA [AI]",
+      "playerIds": [
+        "gst_07cad81f91f84b",
+        "bot_1c1d7e13",
+        "bot_34b94e5a",
+        "bot_f2842ad5"
+      ],
+      "rounds": 1,
+      "finishedAt": 1798196713915
+    },
+    {
+      "matchId": "room_87661015-911",
+      "mode": "squad_2v2",
+      "winnerId": "gst_07cad81f91f84b",
+      "winnerName": "Guest_8399",
+      "playerIds": [
+        "gst_07cad81f91f84b",
+        "bot_271e7aa6",
+        "bot_c63070fe",
+        "bot_0662dae9"
+      ],
+      "rounds": 1,
+      "finishedAt": 1798197266308
+    }
+  ]
+}

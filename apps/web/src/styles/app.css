@@ -1,0 +1,292 @@
+@import "tailwindcss";
+@import "../../../../packages/ui/src/tokens.css";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-body);
+  background-color: #F8FAFF;
+  color: #0F172A;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes auroraShift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinSlowReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes floatPop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.95);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes cardThrowFromBottom {
+  0% {
+    opacity: 0.7;
+    transform: translate3d(-18px, 165px, 0) scale(1.16) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(2px, -10px, 0) scale(1.04) rotate(var(--land-rot, 4deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--land-x, 0px), var(--land-y, 0px), 0) scale(1) rotate(var(--land-rot, 4deg));
+  }
+}
+
+@keyframes cardThrowFromTop {
+  0% {
+    opacity: 0.7;
+    transform: translate3d(12px, -165px, 0) scale(0.92) rotate(16deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(-2px, 8px, 0) scale(1.03) rotate(var(--land-rot, -5deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--land-x, 0px), var(--land-y, 0px), 0) scale(1) rotate(var(--land-rot, -5deg));
+  }
+}
+
+@keyframes cardThrowFromLeft {
+  0% {
+    opacity: 0.7;
+    transform: translate3d(-220px, -12px, 0) scale(0.95) rotate(-28deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(8px, 3px, 0) scale(1.03) rotate(var(--land-rot, 6deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--land-x, 0px), var(--land-y, 0px), 0) scale(1) rotate(var(--land-rot, 6deg));
+  }
+}
+
+@keyframes cardThrowFromRight {
+  0% {
+    opacity: 0.7;
+    transform: translate3d(220px, -12px, 0) scale(0.95) rotate(28deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(-8px, 3px, 0) scale(1.03) rotate(var(--land-rot, -6deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--land-x, 0px), var(--land-y, 0px), 0) scale(1) rotate(var(--land-rot, -6deg));
+  }
+}
+
+.throw-from-bottom {
+  animation: cardThrowFromBottom 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.throw-from-top {
+  animation: cardThrowFromTop 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.throw-from-left {
+  animation: cardThrowFromLeft 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.throw-from-right {
+  animation: cardThrowFromRight 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Opening Riffle-Shuffle & Deal-7-Cards Intro Animations */
+@keyframes riffleLeft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  35% {
+    transform: translate3d(-46px, -6px, 0) rotate(-14deg);
+  }
+  65% {
+    transform: translate3d(-4px, 0, 0) rotate(-2deg);
+  }
+}
+
+@keyframes riffleRight {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+  }
+  35% {
+    transform: translate3d(46px, -6px, 0) rotate(14deg);
+  }
+  65% {
+    transform: translate3d(4px, 0, 0) rotate(2deg);
+  }
+}
+
+@keyframes dealFly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.95) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--deal-x, 0px), var(--deal-y, 180px), 0) scale(0.7) rotate(var(--deal-rot, 18deg));
+  }
+}
+
+@keyframes arrowPointBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-8px, -6px, 0) scale(1.1);
+  }
+}
+
+.riffle-left {
+  animation: riffleLeft 460ms ease-in-out infinite;
+}
+.riffle-right {
+  animation: riffleRight 460ms ease-in-out infinite;
+}
+.deal-fly {
+  animation: dealFly 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.arrow-3d-bounce {
+  animation: arrowPointBounce 900ms ease-in-out infinite;
+}
+
+@keyframes colorPickerPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.color-picker-pop {
+  animation: colorPickerPop 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawCardGlide {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--draw-tx, 260px), var(--draw-ty, 300px), 0) scale(0.85) rotate(14deg);
+  }
+}
+
+.draw-card-glide {
+  animation: drawCardGlide 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.aurora-ambient {
+  animation: auroraShift 16s ease-in-out infinite;
+}
+
+.shimmer-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shimmerSweep 2.8s ease-in-out infinite;
+}
+
+[data-reduced-motion='true'] .aurora-ambient,
+[data-reduced-motion='true'] .animate-spin,
+[data-reduced-motion='true'] .animate-pulse,
+[data-reduced-motion='true'] .animate-bounce,
+[data-reduced-motion='true'] .shimmer-bar::after {
+  animation: none !important;
+}
+
+/* Custom sleek scrollbars for light theme */
+.hand-scroll::-webkit-scrollbar,
+.thin-scroll::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+.hand-scroll::-webkit-scrollbar-track,
+.thin-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.06);
+  border-radius: 999px;
+}
+.hand-scroll::-webkit-scrollbar-thumb,
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.35);
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

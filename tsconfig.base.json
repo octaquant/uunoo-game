@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@uunoo/shared-types": [
+        "packages/shared-types/src/index.ts"
+      ],
+      "@uunoo/game-engine": [
+        "packages/game-engine/src/index.ts"
+      ],
+      "@uunoo/networking": [
+        "packages/networking/src/index.ts"
+      ],
+      "@uunoo/ui": [
+        "packages/ui/src/index.ts"
+      ],
+      "@uunoo/assets": [
+        "packages/assets/src/index.ts"
+      ]
+    }
+  }
+}

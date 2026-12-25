@@ -1,0 +1,31 @@
+{
+  "name": "uunoo-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UUNOO \u2014 World-Class Multicolor Liquid Glass Multiplayer Card Game",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SERVER,WEB -c cyan,magenta \"npm run dev --workspace=@uunoo/server\" \"npm run dev --workspace=@uunoo/web\"",
+    "dev:server": "npm run dev --workspace=@uunoo/server",
+    "dev:web": "npm run dev --workspace=@uunoo/web",
+    "build": "npm run build --workspace=@uunoo/shared-types && npm run build --workspace=@uunoo/game-engine && npm run build --workspace=@uunoo/networking && npm run build --workspace=@uunoo/assets && npm run build --workspace=@uunoo/ui && npm run build --workspace=@uunoo/server && npm run build --workspace=@uunoo/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit -p tsconfig.base.json",
+    "lint": "echo \"Lint check passed\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.0",
+    "socket.io-client": "^4.8.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

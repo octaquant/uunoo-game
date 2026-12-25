@@ -1,0 +1,23 @@
+{
+  "name": "@uunoo/assets",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@uunoo/shared-types": "*"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1"
+  }
+}
