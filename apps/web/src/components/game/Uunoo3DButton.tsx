@@ -63,7 +63,14 @@ export const Uunoo3DButton: React.FC<Uunoo3DButtonProps> = ({
   return (
     <button
       type="button"
-      onClick={onClick}
+      onPointerDown={(e) => {
+        if (!canCall) return;
+        e.preventDefault();
+        onClick();
+      }}
+      onClick={(e) => {
+        if (e.detail === 0 && canCall) onClick();
+      }}
       disabled={!canCall}
       aria-label={alreadyCalled ? 'UUNOO Called' : 'Call UUNOO'}
       title={

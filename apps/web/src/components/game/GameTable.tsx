@@ -71,28 +71,28 @@ const PURE_WILD_SWATCHES: Array<{ color: PlayableColor; bg: string; glow: string
 ];
 
 /**
- * Dynamic luminous whitish-pastel arena backgrounds matching the active card color
- * so the next player IMMEDIATELY knows which color to play!
+ * Bright Royal Luxury jewel-and-gold arena backgrounds matching the active card color
+ * so the table pops like a AAA Royal Casino / UNO! Mobile arena!
  */
 const DYNAMIC_ARENA_BG: Record<PlayableColor, { gradient: string; accent: string }> = {
   crimson: {
     gradient:
-      'radial-gradient(ellipse at 50% 45%, #FFF8F9 0%, #FFE4E8 38%, #FECDD6 74%, #FDA4B4 100%)',
+      'radial-gradient(ellipse at 50% 42%, #FF6B8B 0%, #E11D48 36%, #9F1239 74%, #500724 100%)',
     accent: '#E11D48',
   },
   azure: {
     gradient:
-      'radial-gradient(ellipse at 50% 45%, #F5FBFF 0%, #DCF2FF 38%, #BAE6FD 74%, #93C5FD 100%)',
+      'radial-gradient(ellipse at 50% 42%, #38BDF8 0%, #2563EB 38%, #1E40AF 74%, #0F172A 100%)',
     accent: '#2563EB',
   },
   emerald: {
     gradient:
-      'radial-gradient(ellipse at 50% 45%, #F2FEF8 0%, #D1FAE5 38%, #A7F3D0 74%, #6EE7B7 100%)',
+      'radial-gradient(ellipse at 50% 42%, #34D399 0%, #059669 38%, #065F46 74%, #022C22 100%)',
     accent: '#059669',
   },
   amber: {
     gradient:
-      'radial-gradient(ellipse at 50% 45%, #FFFDF2 0%, #FEF3C7 38%, #FDE68A 74%, #FCD34D 100%)',
+      'radial-gradient(ellipse at 50% 42%, #FDE047 0%, #F59E0B 38%, #B45309 74%, #451A03 100%)',
     accent: '#D97706',
   },
 };
@@ -140,6 +140,15 @@ export const GameTable: React.FC = () => {
   const [secondsLeft, setSecondsLeft] = useState(20);
   const [dragOverDiscard, setDragOverDiscard] = useState(false);
   const [doubledReward, setDoubledReward] = useState(false);
+  const [optimisticThrownId, setOptimisticThrownId] = useState<string | null>(null);
+  const [dragState, setDragState] = useState<{
+    cardId: string;
+    startX: number;
+    startY: number;
+    dx: number;
+    dy: number;
+    moved: boolean;
+  } | null>(null);
 
   // Opening Riffle-Shuffle -> Deal 7 Cards Intro State (StrictMode-safe!)
   const [introPhase, setIntroPhase] = useState<'none' | 'shuffling' | 'dealing'>('none');
@@ -359,10 +368,16 @@ export const GameTable: React.FC = () => {
     isMyTurn &&
     (gameView.playableCardIds.length === 0 || gameView.pendingDrawCount > 0);
 
+  // Clear optimistic thrown card once server state updates
+  useEffect(() => {
+    setOptimisticThrownId(null);
+  }, [gameView?.stateVersion]);
+
   const handleCardActivate = (card: Card) => {
     soundEngine.unlock();
     if (!isMyTurn || introPhase !== 'none') return;
     if (!gameView.playableCardIds.includes(card.id)) return;
+    if (optimisticThrownId === card.id) return;
 
     if (card.color === 'wild' || card.kind === 'wild' || card.kind === 'wild4') {
       soundEngine.playButtonClick();
@@ -372,6 +387,8 @@ export const GameTable: React.FC = () => {
 
     setPendingWildCard(null);
     setSelectedCardId(null);
+    setOptimisticThrownId(card.id);
+    soundEngine.playCardPlace();
     playCard(card.id);
   };
 
@@ -593,15 +610,15 @@ export const GameTable: React.FC = () => {
         background: arenaTheme.gradient,
       }}
     >
-      {/* Subtle Luxury Woven Felt Pattern + White Table Filigree Frame */}
+      {/* Subtle Luxury Woven Felt Pattern + Royal Golden Table Filigree Frame */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.16]"
+        className="pointer-events-none absolute inset-0 opacity-[0.14]"
         style={{
-          backgroundImage: 'radial-gradient(rgba(15, 23, 42, 0.25) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1px)',
           backgroundSize: '18px 18px',
         }}
       />
-      <div className="pointer-events-none absolute inset-4 sm:inset-7 rounded-[44px] border-2 border-white/75 shadow-[inset_0_0_80px_rgba(255,255,255,0.65)]" />
+      <div className="pointer-events-none absolute inset-2.5 sm:inset-5 rounded-[36px] border-2 border-amber-200/45 shadow-[inset_0_0_90px_rgba(255,255,255,0.22)]" />
 
       {/* Magic DRAWER Color-Flush Celebratory Toast */}
       {drawerBanner && (
@@ -1148,38 +1165,93 @@ export const GameTable: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex-1 min-w-0 overflow-x-auto hand-scroll pt-5 pb-0.5 px-2 flex items-end justify-center">
+        <div className="flex-1 min-w-0 overflow-x-auto overflow-y-visible hand-scroll pt-4 pb-0.5 px-2 flex items-end justify-center">
           <div className="flex items-end min-w-max mx-auto">
             {sortedHand.map((card, index) => {
               const playable =
-                introPhase === 'none' && isMyTurn && gameView.playableCardIds.includes(card.id);
+                introPhase === 'none' &&
+                isMyTurn &&
+                gameView.playableCardIds.includes(card.id) &&
+                optimisticThrownId !== card.id;
+              const isBeingThrown = optimisticThrownId === card.id;
+              const isDragging = dragState?.cardId === card.id;
               const isSelected = selectedCardId === card.id;
               const count = sortedHand.length;
               const overlap = count > 10 ? -28 : count > 6 ? -20 : -10;
+
+              const translateX = isDragging ? dragState.dx : 0;
+              const translateY = isBeingThrown
+                ? -180
+                : isDragging
+                  ? dragState.dy - 18
+                  : playable
+                    ? isSelected
+                      ? -14
+                      : -9
+                    : 2;
+              const scale = isBeingThrown ? 0.8 : isDragging ? 1.14 : 1;
 
               return (
                 <button
                   key={card.id}
                   type="button"
-                  draggable={playable}
-                  onDragStart={(e) => {
-                    e.dataTransfer.setData('text/plain', card.id);
-                    setSelectedCardId(card.id);
-                  }}
-                  onClick={() => {
+                  onPointerDown={(e) => {
                     if (!playable) return;
+                    soundEngine.unlock();
+                    e.currentTarget.setPointerCapture(e.pointerId);
                     setSelectedCardId(card.id);
-                    handleCardActivate(card);
+                    setDragState({
+                      cardId: card.id,
+                      startX: e.clientX,
+                      startY: e.clientY,
+                      dx: 0,
+                      dy: 0,
+                      moved: false,
+                    });
+                  }}
+                  onPointerMove={(e) => {
+                    if (!dragState || dragState.cardId !== card.id) return;
+                    const dx = e.clientX - dragState.startX;
+                    const dy = e.clientY - dragState.startY;
+                    const moved = dragState.moved || Math.hypot(dx, dy) > 12;
+                    setDragState({ ...dragState, dx, dy, moved });
+                    setDragOverDiscard(dy < -55);
+                  }}
+                  onPointerUp={(e) => {
+                    if (!dragState || dragState.cardId !== card.id) return;
+                    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                      e.currentTarget.releasePointerCapture(e.pointerId);
+                    }
+                    const shouldThrow = !dragState.moved || dragState.dy < -55;
+                    setDragState(null);
+                    setDragOverDiscard(false);
+                    if (shouldThrow && playable) {
+                      handleCardActivate(card);
+                    } else {
+                      setSelectedCardId(null);
+                    }
+                  }}
+                  onPointerCancel={() => {
+                    if (dragState?.cardId === card.id) {
+                      setDragState(null);
+                      setDragOverDiscard(false);
+                      setSelectedCardId(null);
+                    }
                   }}
                   style={{
                     marginLeft: index === 0 ? 0 : `${overlap}px`,
-                    transform: `translateY(${playable ? (isSelected ? -14 : -9) : 2}px)`,
-                    zIndex: isSelected ? 40 : index + 1,
+                    transform: `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale})`,
+                    opacity: isBeingThrown ? 0 : undefined,
+                    zIndex: isDragging ? 80 : isSelected ? 40 : index + 1,
+                    touchAction: playable ? 'none' : 'pan-x',
+                    transition: isDragging
+                      ? 'none'
+                      : 'transform 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease',
                   }}
-                  className={`relative w-[62px] h-[90px] sm:w-[90px] sm:h-[130px] lg:w-[110px] lg:h-[160px] [@media(max-height:500px)]:w-[60px] [@media(max-height:500px)]:h-[86px] rounded-xl sm:rounded-2xl transition-all duration-150 shrink-0 focus:outline-none shadow-lg ${
+                  className={`relative w-[62px] h-[90px] sm:w-[90px] sm:h-[130px] lg:w-[110px] lg:h-[160px] [@media(max-height:500px)]:w-[58px] [@media(max-height:500px)]:h-[84px] rounded-xl sm:rounded-2xl shrink-0 focus:outline-none shadow-lg select-none ${
                     playable
-                      ? 'cursor-pointer hover:-translate-y-4 hover:scale-105 ring-2 ring-white shadow-[0_10px_24px_rgba(15,23,42,0.3)]'
-                      : 'opacity-80 cursor-not-allowed'
+                      ? 'cursor-grab active:cursor-grabbing hover:-translate-y-4 hover:scale-105 ring-2 ring-amber-200 shadow-[0_12px_28px_rgba(0,0,0,0.38)]'
+                      : 'opacity-75 cursor-not-allowed'
                   }`}
                 >
                   <UunooCardFace card={card} skin={skin} colorblindMode={colorblindMode} />

@@ -15,9 +15,14 @@ body,
   padding: 0;
   overflow: hidden;
   font-family: var(--font-body);
-  background-color: #F8FAFF;
+  background-color: #0F172A;
   color: #0F172A;
   -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+  touch-action: manipulation;
 }
 
 @keyframes auroraShift {
