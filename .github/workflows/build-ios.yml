@@ -1,0 +1,59 @@
+name: Build UUNOO iOS IPA (Free macOS Cloud Builder)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'apps/web/ios/**'
+      - '.github/workflows/build-ios.yml'
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout UUNOO repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build production web app wired to live Render server
+        env:
+          VITE_SERVER_URL: https://uunoo-multiplayer-server.onrender.com
+        run: npm run build --workspace=@uunoo/web
+
+      - name: Sync Capacitor iOS project
+        working-directory: apps/web
+        run: npx cap sync ios
+
+      - name: Build Unsigned iOS App (Release)
+        working-directory: apps/web/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package UUNOO-v1.4.ipa
+        working-directory: apps/web/ios/App
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r UUNOO-v1.4.ipa Payload
+
+      - name: Upload UUNOO iOS IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UUNOO-iOS-IPA
+          path: apps/web/ios/App/UUNOO-v1.4.ipa
