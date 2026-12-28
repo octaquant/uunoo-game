@@ -541,14 +541,23 @@ export const MainMenu: React.FC = () => {
           </button>
         </nav>
 
-        <div className="text-[11px] text-slate-500 font-semibold hidden xl:flex items-center gap-3 shrink-0">
-          <a href="/privacy.html" target="_blank" rel="noreferrer" className="hover:text-slate-900 underline">
+        <div className="text-[11px] text-slate-600 font-semibold flex flex-wrap items-center gap-2.5 shrink-0">
+          <a href="/how-to-play.html" className="hover:text-slate-900 underline">
+            How to Play
+          </a>
+          <a href="/faq.html" className="hover:text-slate-900 underline">
+            FAQ
+          </a>
+          <a href="/about.html" className="hover:text-slate-900 underline">
+            About
+          </a>
+          <a href="/privacy.html" className="hover:text-slate-900 underline">
             Privacy
           </a>
-          <a href="/terms.html" target="_blank" rel="noreferrer" className="hover:text-slate-900 underline">
+          <a href="/terms.html" className="hover:text-slate-900 underline">
             Terms
           </a>
-          <span>UUNOO v1.3</span>
+          <span>UUNOO v1.4</span>
         </div>
       </footer>
     </div>
